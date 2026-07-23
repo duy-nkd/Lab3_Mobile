@@ -1,20 +1,37 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from "react";
+import { BottomNavigation } from "react-native-paper";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+
+import ProductList from "./Products/Products";
+import Add from "./Products/Add";
+import ProductDetail from "./Products/Product_Detail";
+import ProductSearch from "./Products/Product_Search";
 
 export default function App() {
+
+  const [index, setIndex] = useState(0);
+
+  const [routes] = useState([
+    { key: "ProductList", title: "Products", focusedIcon: "view-list" },
+    { key: "Product_Add", title: "Add", focusedIcon: "plus-circle" },
+    { key: "ProductSearch", title: "Search", focusedIcon: "text-search" },
+    { key: "Product_Detail", title: "Detail", focusedIcon: "information-outline" },
+  ]);
+
+  const renderScene = BottomNavigation.SceneMap({
+    ProductList: ProductList,
+    Product_Add: Add,
+    ProductSearch: ProductSearch,
+    Product_Detail: ProductDetail,
+  });
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <BottomNavigation
+        navigationState={{ index, routes }}
+        onIndexChange={setIndex}
+        renderScene={renderScene}
+      />
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
